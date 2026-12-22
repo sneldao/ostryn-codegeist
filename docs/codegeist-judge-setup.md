@@ -117,20 +117,24 @@ If Rovo is enabled on the site:
 4. Ask it to create remediation work. Expected behavior: it asks for explicit confirmation before invoking the consequential remediation action.
 5. Ask it to verify remediation (`verify-remediation` action / MCP tool). Expected behavior: it re-audits and reports PASS/FAIL per verification check with fresh evidence IDs; closure is only claimed after PASS. The same tool is exposed through the `rovo:mcp` module for third-party MCP clients.
 
-## 7.5 Optional Teamwork Graph connector (prepared, pending live validation)
+## 7.5 Teamwork Graph connector (module deployed; connection pending)
 
-The receipt-ingestion code and handler functions are in `forge/src/index.js`
+The `graph:connector` module is enabled in `forge/manifest.yml` (without
+`orchestration.taskRunner`, which Atlassian's deploy validator rejects with
+`No baseUrl provided in context`). Handlers live in `forge/src/index.js`
 (`graphValidateConnection`, `graphConnectionChange`, `graphTaskRunner`,
-`ingestAuditReceiptToGraph`, `searchTeamworkGraph`), and the graph read scopes
-are declared in `forge/manifest.yml`. The `graph:connector` module block lives
-in `forge/manifest.teamwork-graph.example.yml` rather than `manifest.yml`
-because Atlassian's deploy validator currently rejects the app-native connector
-manifest with `No baseUrl provided in context` (no external auth remote).
+`ingestAuditReceiptToGraph`, `searchTeamworkGraph`).
 
-To enable it: paste the example block under `modules:` in `manifest.yml`,
-deploy, and validate ingestion/search against a Teamwork-Graph-enabled org.
-When the connector is not connected, the panel degrades to a clear
-"unavailable" state and audits are unaffected.
+- To connect: an org admin connects **Ostryn deletion audit receipts** and
+  optionally filters by Jira project keys.
+- To publish a receipt from an issue: open the audit panel and choose
+  **Publish receipt to Teamwork Graph**. Only a minimized receipt (verdict,
+  fingerprints, systems, verification status) is published; no subject
+  identifiers.
+- If the connector is not connected, the panel shows a clear unavailable
+  message and audits are unaffected.
+- Live ingestion/search against a Teamwork-Graph-enabled org is still to be
+  validated end to end.
 
 ## 8. Optional Confluence receipt
 

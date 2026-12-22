@@ -14,7 +14,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${1:-$ROOT/dist/ostryn-product}"
 
 echo "Building product repo at $OUT"
-rm -rf "$OUT"
+if [ -d "$OUT/.git" ]; then
+  # keep the product repo's own git metadata; replace everything else
+  find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+else
+  rm -rf "$OUT"
+fi
 mkdir -p "$OUT"
 
 # --- files kept at the root --------------------------------------------------
@@ -41,7 +46,7 @@ cp -R "$ROOT/fixtures/codegeist" "$OUT/fixtures/codegeist"
 # --- public docs only ----------------------------------------------------------
 for f in codegeist-judge-setup.md codegeist-security-architecture.md \
          codegeist-privacy.md codegeist-terms.md codegeist-demo-script.md \
-         codegeist-submission-checklist.md; do
+         codegeist-submission-checklist.md cold-read-test.md pilot-protocol.md; do
   [ -f "$ROOT/docs/$f" ] && cp "$ROOT/docs/$f" "$OUT/docs/"
 done
 
