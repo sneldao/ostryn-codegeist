@@ -1,0 +1,37 @@
+# secrets
+.env
+*.pem
+*.key
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# generated artifacts
+/output.csv
+
+# os
+.DS_Store
+runs/
+
+# local agent tooling
+.agents/
+.claude/
+
+# node
+node_modules/
+
+# local scratch / media / keychain (never commit)
+/scratch/
+/videos/
+/forge/.perch/
+
+# private hackathon premortem
+/docs/codegeist-premortem.md
+
+# regression expectations (never public)
+/fixtures/codegeist/expected_statuses.json
+dist/

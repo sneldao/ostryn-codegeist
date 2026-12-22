@@ -1,0 +1,24 @@
+{
+  "name": "ostryn-forge-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:panel && npm run build:project-page",
+    "build:panel": "esbuild static/panel/src/index.js --bundle --outfile=static/panel/build/index.js --format=iife --target=es2022",
+    "build:project-page": "esbuild static/project-page/src/index.js --bundle --outfile=static/project-page/build/index.js --format=iife --target=es2022",
+    "lint": "forge lint",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "8.5.1",
+    "@forge/resolver": "2.0.2"
+  },
+  "devDependencies": {
+    "@forge/bridge": "7.4.0",
+    "@forge/cli": "^16.2.0",
+    "ajv": "^8.20.0",
+    "esbuild": "0.28.2",
+    "js-yaml": "^5.6.0"
+  }
+}
